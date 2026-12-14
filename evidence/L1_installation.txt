@@ -1,0 +1,27 @@
+Git for Windows installation verification
+
+Official source: https://git-scm.com/install/windows
+Installer: Git-2.56.1.2-64-bit.exe
+Installer exit code: 0
+Install path: C:\Program Files\Git
+Registry: HKLM\SOFTWARE\GitForWindows
+Registry version: 2.56.1.2
+
+> git --version
+git version 2.56.1.windows.2
+
+> git --exec-path
+C:/Program Files/Git/ucrt64/libexec/git-core
+
+> git config --local user.name
+Trubnikova A. A.
+
+> git config --local user.email
+Anya241106@users.noreply.github.com
+
+Installer SHA-256: 4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f
+Official SHA-256: 4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f
+
+Registered GitHub account: Anya241106
+Profile: https://github.com/Anya241106
+Joined: 2026-12-14
