@@ -1,0 +1,51 @@
+> git clone https://github.com/Anya241106/Hello-World.git lab6-contributor
+Cloning into 'lab6-contributor'...
+
+> git clone https://github.com/Anya241106/Hello-World.git lab6-maintainer
+Cloning into 'lab6-maintainer'...
+
+> git config user.name Trubnikova A. A.
+
+> git config user.email Anya241106@users.noreply.github.com
+
+> git remote add upstream https://github.com/octocat/Hello-World.git
+
+> git fetch upstream
+From https://github.com/octocat/Hello-World
+ * [new branch]      master          -> upstream/master
+ * [new branch]      octocat-patch-1 -> upstream/octocat-patch-1
+ * [new branch]      test            -> upstream/test
+
+> git remote -v
+origin	https://github.com/Anya241106/Hello-World.git (fetch)
+origin	https://github.com/Anya241106/Hello-World.git (push)
+upstream	https://github.com/octocat/Hello-World.git (fetch)
+upstream	https://github.com/octocat/Hello-World.git (push)
+
+> git switch -c feature/lab6
+Switched to a new branch 'feature/lab6'
+
+> git add LAB6.md
+
+> git commit -m lab6: document remote collaboration workflow
+[feature/lab6 0b0ba46] lab6: document remote collaboration workflow
+ 1 file changed, 12 insertions(+)
+ create mode 100644 LAB6.md
+
+> git push -u origin feature/lab6
+remote: 
+remote: Create a pull request for 'feature/lab6' on GitHub by visiting:        
+remote:      https://github.com/Anya241106/Hello-World/pull/new/feature/lab6        
+remote: 
+To https://github.com/Anya241106/Hello-World.git
+ * [new branch]      feature/lab6 -> feature/lab6
+branch 'feature/lab6' set up to track 'origin/feature/lab6'.
+
+> git fetch origin
+From https://github.com/Anya241106/Hello-World
+ * [new branch]      feature/lab6 -> origin/feature/lab6
+
+> git branch -r
+  origin/HEAD -> origin/master
+  origin/feature/lab6
+  origin/master
