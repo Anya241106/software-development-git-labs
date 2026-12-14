@@ -1,0 +1,16 @@
+> git pull --ff-only origin master
+From https://github.com/Anya241106/Hello-World
+ * branch            master     -> FETCH_HEAD
+   7fd1a60..751f695  master     -> origin/master
+Updating 7fd1a60..751f695
+Fast-forward
+ LAB6.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+ create mode 100644 LAB6.md
+
+> git log -3 --oneline
+751f695 Merge pull request #1 from Anya241106/feature/lab6
+0b0ba46 lab6: document remote collaboration workflow
+7fd1a60 Merge pull request #6 from Spaceghost/patch-1
+
+> git status --short
