@@ -1,0 +1,30 @@
+First files and initial commit
+
+File: README.md
+# Git laboratory works
+
+Git practice: laboratory works 1-6.
+
+File: settings.txt
+mode=basic
+
+> git.exe -c color.ui=false status --short
+?? README.md
+?? settings.txt
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab1: initial project
+[master (root-commit) 1a421b3] lab1: initial project
+ 2 files changed, 4 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 settings.txt
+
+> git.exe -c color.ui=false log -1 --format=fuller
+commit 1a421b37b4c48da0a0e6de80defa6e6c061242b2
+Author:     Trubnikova A. A. <Anya241106@users.noreply.github.com>
+AuthorDate: Mon Dec 14 03:42:12 2026 +0300
+Commit:     Trubnikova A. A. <Anya241106@users.noreply.github.com>
+CommitDate: Mon Dec 14 03:42:12 2026 +0300
+
+    lab1: initial project

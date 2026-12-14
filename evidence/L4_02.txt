@@ -1,0 +1,26 @@
+Rebase onto master and inspect conflict
+
+> git.exe -c color.ui=false switch feature/rebase
+Switched to branch 'feature/rebase'
+
+> git.exe -c color.ui=false rebase master
+Rebasing (1/2)
+Auto-merging settings.txt
+CONFLICT (content): Merge conflict in settings.txt
+error: could not apply 96b7b70... lab4: experimental mode
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 96b7b70... # lab4: experimental mode
+
+> git.exe -c color.ui=false status --short
+UU settings.txt
+
+> cmd /c type settings.txt
+<<<<<<< HEAD
+mode=production
+=======
+mode=experimental
+>>>>>>> 96b7b70 (lab4: experimental mode)

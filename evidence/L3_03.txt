@@ -1,0 +1,32 @@
+Resolve conflict and complete merge
+
+File: settings.txt
+mode=stable-advanced
+
+> git.exe -c color.ui=false add settings.txt
+
+> git.exe -c color.ui=false diff --cached
+diff --git a/settings.txt b/settings.txt
+index 113653c..335cbaa 100644
+--- a/settings.txt
++++ b/settings.txt
+@@ -1 +1 @@
+-mode=stable
++mode=stable-advanced
+
+> git.exe -c color.ui=false commit -m lab3: resolve mode conflict
+[master 5665e98] lab3: resolve mode conflict
+
+> git.exe -c color.ui=false log -5 --graph --oneline
+*   5665e98 lab3: resolve mode conflict
+|\  
+| * 10ff5b6 lab3: advanced mode in feature
+* | 53674bb lab3: stable mode in master
+|/  
+*   4e74b83 lab3: merge test plan
+|\  
+| * 4ef693b lab2: add check plan
+
+> git.exe -c color.ui=false status --short
+
+> git.exe -c color.ui=false tag lab3-complete

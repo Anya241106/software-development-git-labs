@@ -1,0 +1,5 @@
+Git version: 2.56.0.windows.4
+Author: Trubnikova A. A.
+Email: Anya241106@users.noreply.github.com
+Default training branch: master
+Working tree: clean after each completed laboratory.

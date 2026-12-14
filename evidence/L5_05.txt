@@ -1,0 +1,31 @@
+Cherry-pick onto a divergent target branch
+
+> git.exe -c color.ui=false switch -c lab5/cherry-target bisect-bad
+Switched to a new branch 'lab5/cherry-target'
+
+File: target-notes.md
+# Target branch
+Independent target changes before cherry-pick.
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: prepare independent cherry-pick target
+[lab5/cherry-target 9217a4c] lab5: prepare independent cherry-pick target
+ 1 file changed, 2 insertions(+)
+ create mode 100644 target-notes.md
+
+> git.exe -c color.ui=false cherry-pick fix/calculator
+[lab5/cherry-target 9f85555] lab5: fix arithmetic regression
+ Date: Mon Dec 14 03:43:47 2026 +0300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> python.exe test_calculator.py
+PASS: addition checks
+
+> git.exe -c color.ui=false log -3 --oneline
+9f85555 lab5: fix arithmetic regression
+9217a4c lab5: prepare independent cherry-pick target
+e6ebeeb lab5: set project version
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'

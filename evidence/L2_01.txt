@@ -1,0 +1,35 @@
+Create two independent branches
+
+> git.exe -c color.ui=false switch -c feature/docs
+Switched to a new branch 'feature/docs'
+
+File: guide.md
+# User guide
+Run the application with Python 3.
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab2: add user guide
+[feature/docs 51fe7d1] lab2: add user guide
+ 1 file changed, 2 insertions(+)
+ create mode 100644 guide.md
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'
+
+> git.exe -c color.ui=false switch -c feature/tests
+Switched to a new branch 'feature/tests'
+
+File: checks.md
+# Checks
+Verify the application result before committing.
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab2: add check plan
+[feature/tests 4ef693b] lab2: add check plan
+ 1 file changed, 2 insertions(+)
+ create mode 100644 checks.md
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'

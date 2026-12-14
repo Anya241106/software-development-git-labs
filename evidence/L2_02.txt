@@ -1,0 +1,23 @@
+Compare branches and graph
+
+> git.exe -c color.ui=false branch -v
+  feature/docs  51fe7d1 lab2: add user guide
+  feature/tests 4ef693b lab2: add check plan
+* master        09eab30 lab1: describe project author
+
+> git.exe -c color.ui=false log --all --graph --oneline --decorate
+* 4ef693b (feature/tests) lab2: add check plan
+| * 51fe7d1 (feature/docs) lab2: add user guide
+|/  
+* 09eab30 (HEAD -> master, tag: lab1-complete) lab1: describe project author
+* 1a421b3 lab1: initial project
+
+> git.exe -c color.ui=false diff master..feature/docs --stat
+ guide.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+> git.exe -c color.ui=false diff master..feature/tests --stat
+ checks.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+> git.exe -c color.ui=false tag lab2-complete

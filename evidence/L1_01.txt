@@ -1,0 +1,19 @@
+Installation check, repository and author
+
+> git.exe -c color.ui=false --version
+git version 2.56.0.windows.4
+
+> git.exe -c color.ui=false init -b master
+Initialized empty Git repository in C:/Users/ARDOR/Documents/Codex/2026-12-14/1-1-git-git-github-com/work/git-practice/.git/
+
+> git.exe -c color.ui=false config user.name Trubnikova A. A.
+
+> git.exe -c color.ui=false config user.email Anya241106@users.noreply.github.com
+
+> git.exe -c color.ui=false config core.autocrlf false
+
+> git.exe -c color.ui=false config --local --get user.name
+Trubnikova A. A.
+
+> git.exe -c color.ui=false config --local --get user.email
+Anya241106@users.noreply.github.com

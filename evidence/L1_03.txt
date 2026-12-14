@@ -1,0 +1,38 @@
+Second commit and history
+
+File: README.md
+# Git laboratory works
+
+Git practice: laboratory works 1-6.
+Author: Trubnikova A. A., group 251-333.
+
+> git.exe -c color.ui=false diff
+diff --git a/README.md b/README.md
+index 571ccb8..a6536b3 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,4 @@
+ # Git laboratory works
+ 
+ Git practice: laboratory works 1-6.
++Author: Trubnikova A. A., group 251-333.
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab1: describe project author
+[master 09eab30] lab1: describe project author
+ 1 file changed, 1 insertion(+)
+
+> git.exe -c color.ui=false log --oneline
+09eab30 lab1: describe project author
+1a421b3 lab1: initial project
+
+> git.exe -c color.ui=false status --short
+
+> git.exe -c color.ui=false tag lab1-complete
+
+> git.exe -c color.ui=false remote add origin https://github.com/Anya241106/software-development-git-labs.git
+
+> git.exe -c color.ui=false remote -v
+origin	https://github.com/Anya241106/software-development-git-labs.git (fetch)
+origin	https://github.com/Anya241106/software-development-git-labs.git (push)

@@ -1,0 +1,26 @@
+Completed rebase and fast-forward
+
+> git.exe -c color.ui=false range-diff master..archive/rebase-before master..feature/rebase
+1:  96b7b70 < -:  ------- lab4: experimental mode
+-:  ------- > 1:  01ad2c4 lab4: experimental mode
+2:  a99a275 = 2:  af9b820 lab4: explain rebase
+
+> git.exe -c color.ui=false log -5 --oneline
+af9b820 lab4: explain rebase
+01ad2c4 lab4: experimental mode
+9a67187 lab4: production mode in master
+5665e98 lab3: resolve mode conflict
+53674bb lab3: stable mode in master
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'
+
+> git.exe -c color.ui=false merge --ff-only feature/rebase
+Updating 9a67187..af9b820
+Fast-forward
+ rebase-notes.md | 2 ++
+ settings.txt    | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+ create mode 100644 rebase-notes.md
+
+> git.exe -c color.ui=false tag lab4-complete

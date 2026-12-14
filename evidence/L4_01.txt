@@ -1,0 +1,49 @@
+Divergent history before rebase
+
+> git.exe -c color.ui=false switch -c feature/rebase
+Switched to a new branch 'feature/rebase'
+
+File: settings.txt
+mode=experimental
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab4: experimental mode
+[feature/rebase 96b7b70] lab4: experimental mode
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+File: rebase-notes.md
+# Rebase experiment
+Feature commits are replayed on updated master.
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab4: explain rebase
+[feature/rebase a99a275] lab4: explain rebase
+ 1 file changed, 2 insertions(+)
+ create mode 100644 rebase-notes.md
+
+> git.exe -c color.ui=false branch archive/rebase-before
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'
+
+File: settings.txt
+mode=production
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab4: production mode in master
+[master 9a67187] lab4: production mode in master
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git.exe -c color.ui=false log -6 --graph --all --oneline
+* a99a275 lab4: explain rebase
+* 96b7b70 lab4: experimental mode
+| * 9a67187 lab4: production mode in master
+|/  
+*   5665e98 lab3: resolve mode conflict
+|\  
+| * 10ff5b6 lab3: advanced mode in feature
+* | 53674bb lab3: stable mode in master
+|/  

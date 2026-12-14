@@ -1,0 +1,41 @@
+Create a regression and failing revision
+
+File: calculator.py
+def add(a, b):
+    return a - b
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: introduce arithmetic regression
+[master 94ecb09] lab5: introduce arithmetic regression
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git.exe -c color.ui=false tag known-regression
+
+File: notes.txt
+Calculator documentation v2
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: update calculator notes
+[master 129a468] lab5: update calculator notes
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+File: version.txt
+1.1
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: set project version
+[master e6ebeeb] lab5: set project version
+ 1 file changed, 1 insertion(+)
+ create mode 100644 version.txt
+
+> git.exe -c color.ui=false tag bisect-bad
+
+> python.exe test_calculator.py
+Traceback (most recent call last):
+  File "C:\Users\ARDOR\Documents\Codex\2026-12-14\1-1-git-git-github-com\work\git-practice\test_calculator.py", line 2, in <module>
+    assert add(2, 3) == 5
+           ^^^^^^^^^^^^^^
+AssertionError

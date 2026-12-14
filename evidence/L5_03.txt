@@ -1,0 +1,48 @@
+Bisect with Python-driven real regression checks
+
+> git.exe -c color.ui=false bisect reset
+Previous HEAD position was 7827a52 lab5: add calculator notes
+Switched to branch 'master'
+
+> git.exe -c color.ui=false bisect start bisect-bad bisect-good
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[94ecb090e2c31d4d59fa07e7e2bea52e129178a0] lab5: introduce arithmetic regression
+
+> python test_calculator.py
+Traceback (most recent call last):
+  File "C:\Users\ARDOR\Documents\Codex\2026-12-14\1-1-git-git-github-com\work\git-practice\test_calculator.py", line 2, in <module>
+    assert add(2, 3) == 5
+           ^^^^^^^^^^^^^^
+AssertionError
+
+> git.exe -c color.ui=false bisect bad
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[7827a524935a9db5a0f9d5abf19f3d21275ebe7b] lab5: add calculator notes
+
+> python test_calculator.py
+PASS: addition checks
+
+> git.exe -c color.ui=false bisect good
+94ecb090e2c31d4d59fa07e7e2bea52e129178a0 is the first 'bad' commit
+commit 94ecb090e2c31d4d59fa07e7e2bea52e129178a0
+Author: Trubnikova A. A. <Anya241106@users.noreply.github.com>
+Date:   Mon Dec 14 03:43:44 2026 +0300
+
+    lab5: introduce arithmetic regression
+
+ calculator.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git.exe -c color.ui=false bisect log
+# bad: [e6ebeeb426df55cd5a88d8e2f4bd3df8d732f5a4] lab5: set project version
+# good: [7d50a99ebaa4ca8bebf79419be57eb4854dce768] lab5: add calculator and regression test
+git bisect start 'bisect-bad' 'bisect-good'
+# bad: [94ecb090e2c31d4d59fa07e7e2bea52e129178a0] lab5: introduce arithmetic regression
+git bisect bad 94ecb090e2c31d4d59fa07e7e2bea52e129178a0
+# good: [7827a524935a9db5a0f9d5abf19f3d21275ebe7b] lab5: add calculator notes
+git bisect good 7827a524935a9db5a0f9d5abf19f3d21275ebe7b
+# first 'bad' commit: [94ecb090e2c31d4d59fa07e7e2bea52e129178a0] lab5: introduce arithmetic regression
+
+> git.exe -c color.ui=false bisect reset
+Previous HEAD position was 7827a52 lab5: add calculator notes
+Switched to branch 'master'

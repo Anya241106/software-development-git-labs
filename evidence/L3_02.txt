@@ -1,0 +1,40 @@
+Reproduce a merge conflict
+
+> git.exe -c color.ui=false switch -c feature/mode
+Switched to a new branch 'feature/mode'
+
+File: settings.txt
+mode=advanced
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab3: advanced mode in feature
+[feature/mode 10ff5b6] lab3: advanced mode in feature
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'
+
+File: settings.txt
+mode=stable
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab3: stable mode in master
+[master 53674bb] lab3: stable mode in master
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git.exe -c color.ui=false merge --no-ff feature/mode
+Auto-merging settings.txt
+CONFLICT (content): Merge conflict in settings.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+> git.exe -c color.ui=false status --short
+UU settings.txt
+
+> cmd /c type settings.txt
+<<<<<<< HEAD
+mode=stable
+=======
+mode=advanced
+>>>>>>> feature/mode

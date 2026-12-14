@@ -1,0 +1,37 @@
+Cherry-pick the fix and test the result
+
+> git.exe -c color.ui=false switch -c fix/calculator
+Switched to a new branch 'fix/calculator'
+
+File: calculator.py
+def add(a, b):
+    return a + b
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: fix arithmetic regression
+[fix/calculator 5b4a513] lab5: fix arithmetic regression
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git.exe -c color.ui=false rev-parse --short HEAD
+5b4a513
+
+> git.exe -c color.ui=false switch master
+Switched to branch 'master'
+
+> git.exe -c color.ui=false cherry-pick fix/calculator
+[master 5b4a513] lab5: fix arithmetic regression
+ Date: Mon Dec 14 03:43:47 2026 +0300
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> python.exe test_calculator.py
+PASS: addition checks
+
+> git.exe -c color.ui=false log -3 --oneline
+5b4a513 lab5: fix arithmetic regression
+e6ebeeb lab5: set project version
+129a468 lab5: update calculator notes
+
+> git.exe -c color.ui=false status --short
+
+> git.exe -c color.ui=false tag lab5-complete

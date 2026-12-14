@@ -1,0 +1,25 @@
+Merge independent changes
+
+> git.exe -c color.ui=false merge --no-ff feature/docs -m lab3: merge documentation
+Merge made by the 'ort' strategy.
+ guide.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 guide.md
+
+> git.exe -c color.ui=false merge --no-ff feature/tests -m lab3: merge test plan
+Merge made by the 'ort' strategy.
+ checks.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 checks.md
+
+> git.exe -c color.ui=false log -5 --graph --oneline
+*   4e74b83 lab3: merge test plan
+|\  
+| * 4ef693b lab2: add check plan
+* |   6ec1d2b lab3: merge documentation
+|\ \  
+| |/  
+|/|   
+| * 51fe7d1 lab2: add user guide
+|/  
+* 09eab30 lab1: describe project author

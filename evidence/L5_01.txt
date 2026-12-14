@@ -1,0 +1,39 @@
+Prepare good revision and test
+
+File: .gitignore
+__pycache__/
+*.pyc
+
+File: calculator.py
+def add(a, b):
+    return a + b
+
+File: test_calculator.py
+from calculator import add
+assert add(2, 3) == 5
+assert add(-2, 2) == 0
+print("PASS: addition checks")
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: add calculator and regression test
+[master 7d50a99] lab5: add calculator and regression test
+ 3 files changed, 8 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 calculator.py
+ create mode 100644 test_calculator.py
+
+> git.exe -c color.ui=false tag bisect-good
+
+> python.exe test_calculator.py
+PASS: addition checks
+
+File: notes.txt
+Calculator documentation v1
+
+> git.exe -c color.ui=false add .
+
+> git.exe -c color.ui=false commit -m lab5: add calculator notes
+[master 7827a52] lab5: add calculator notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
